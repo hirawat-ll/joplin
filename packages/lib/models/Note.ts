@@ -1236,6 +1236,20 @@ export default class Note extends BaseItem {
 		return this.modelSelectAll('SELECT id, title, body, is_todo, todo_due, todo_completed, is_conflict FROM notes WHERE is_conflict = 0 AND is_todo = 1 AND todo_completed = 0 AND todo_due > ?', [time.unixMs()]);
 	}
 
+	// Encrypted and locked notes are excluded because the result is meant to be shown outside the app.
+	private static readablePreviewsSql() {
+		return `SELECT ${this.previewFieldsSql()} FROM notes WHERE is_conflict = 0 AND deleted_time = 0 AND encryption_applied = 0 AND is_locked = 0`;
+	}
+
+	public static async recentReadablePreviews(limit: number): Promise<NoteEntity[]> {
+		return this.modelSelectAll(`${this.readablePreviewsSql()} ORDER BY user_updated_time DESC, id DESC LIMIT ?`, [limit]);
+	}
+
+	// To-dos with a due date come first, starting with the most overdue.
+	public static async openTodoReadablePreviews(limit: number): Promise<NoteEntity[]> {
+		return this.modelSelectAll(`${this.readablePreviewsSql()} AND is_todo = 1 AND todo_completed = 0 ORDER BY todo_due = 0, todo_due ASC, user_updated_time DESC, id DESC LIMIT ?`, [limit]);
+	}
+
 	public static needAlarm(note: NoteEntity) {
 		return note.is_todo && !note.todo_completed && note.todo_due >= time.unixMs() && !note.is_conflict;
 	}

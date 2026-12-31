@@ -8907,6 +8907,7 @@ __metadata:
     7zip-bin: "npm:5.2.0"
     "@axe-core/playwright": "npm:4.13.0"
     "@electron/notarize": "npm:2.5.0"
+    "@electron/osx-sign": "npm:1.3.3"
     "@electron/rebuild": "npm:4.2.0"
     "@electron/remote": "npm:2.1.3"
     "@fortawesome/fontawesome-free": "npm:5.15.4"

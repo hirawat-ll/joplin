@@ -1,6 +1,9 @@
 import { utils as commandUtils } from '@joplin/lib/services/CommandService';
 import executeCallbackUrl from './handleCallbackUrl';
-import { withWarningSilenced } from '@joplin/lib/testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, withWarningSilenced } from '@joplin/lib/testing/test-utils';
+import Folder from '@joplin/lib/models/Folder';
+import Note from '@joplin/lib/models/Note';
+import Setting from '@joplin/lib/models/Setting';
 
 const mockOpenExternal = jest.fn();
 
@@ -74,5 +77,22 @@ describe('handleCallbackUrl', () => {
 		expect(responseUrl).not.toContain('secret path');
 		expect(responseUrl).not.toContain('database.sqlite');
 		expect(new URL(responseUrl).searchParams.get('errorMessage')).toBe('The command could not be completed');
+	});
+
+	test.each([
+		['', 0],
+		['&is_todo=1', 1],
+	])('should create a note or a to-do (%j)', async (params, expected) => {
+		await setupDatabaseAndSynchronizer(1);
+		await switchClient(1);
+		const folder = await Folder.save({ title: 'folder' });
+		Setting.setValue('activeFolderId', folder.id);
+		commandUtils.store = { dispatch: jest.fn() };
+
+		await executeCallbackUrl(`joplin://x-callback-url/createNote?title=test${params}`);
+
+		const notes = await Note.all();
+		expect(notes).toHaveLength(1);
+		expect(notes[0]).toMatchObject({ title: 'test', is_todo: expected, parent_id: folder.id });
 	});
 });

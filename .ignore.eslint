@@ -720,6 +720,10 @@ packages/app-desktop/services/autoUpdater/AutoUpdaterService.js
 packages/app-desktop/services/bridge.js
 packages/app-desktop/services/commands/stateToWhenClauseContext.js
 packages/app-desktop/services/commands/types.js
+packages/app-desktop/services/macWidgets/MacWidgetService.test.js
+packages/app-desktop/services/macWidgets/MacWidgetService.js
+packages/app-desktop/services/macWidgets/buildWidgetSnapshot.js
+packages/app-desktop/services/macWidgets/startMacWidgetService.js
 packages/app-desktop/services/plugins/BackOffHandler.js
 packages/app-desktop/services/plugins/PlatformImplementation.js
 packages/app-desktop/services/plugins/PluginRunner.js
@@ -740,6 +744,7 @@ packages/app-desktop/services/plugins/startBlockedPluginsCheck.js
 packages/app-desktop/services/plugins/types.js
 packages/app-desktop/services/restart.js
 packages/app-desktop/services/spellChecker/SpellCheckerServiceDriverNative.js
+packages/app-desktop/tools/buildMacWidgets.js
 packages/app-desktop/tools/bundleJs.js
 packages/app-desktop/tools/cleanOnnxRuntime.js
 packages/app-desktop/tools/copy7Zip.js
@@ -748,6 +753,8 @@ packages/app-desktop/tools/githubReleasesUtils.js
 packages/app-desktop/tools/modifyReleaseAssets.js
 packages/app-desktop/tools/notarizeMacApp.js
 packages/app-desktop/tools/resolveSourceMap.js
+packages/app-desktop/tools/signMacApp.js
+packages/app-desktop/tools/signMacWidgets.js
 packages/app-desktop/utils/7zip/getPathToExecutable7Zip.js
 packages/app-desktop/utils/7zip/pathToBundled7Zip.js
 packages/app-desktop/utils/checkForUpdatesUtils.test.js

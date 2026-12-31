@@ -85,6 +85,7 @@ const handleCreateNote = async (params: Record<string, string>) => {
 		title: params.title ?? '',
 		body: params.body ?? '',
 		parent_id: folder.id,
+		is_todo: params.is_todo === '1' ? 1 : 0,
 	});
 
 	commandUtils.store.dispatch({ type: 'NOTE_SELECT', id: note.id });
