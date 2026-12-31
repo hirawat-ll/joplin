@@ -134,7 +134,7 @@ class MainScreenComponent extends React.Component<Props, State> {
 			}
 		});
 
-		const initialCallbackUrl = (bridge().electronApp() as ElectronAppWrapper).initialCallbackUrl();
+		const initialCallbackUrl = (bridge().electronApp() as ElectronAppWrapper).takeInitialCallbackUrl();
 		if (initialCallbackUrl) {
 			void this.openCallbackUrl(initialCallbackUrl);
 		}

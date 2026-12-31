@@ -1627,6 +1627,18 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			isGlobal: true,
 		},
 
+		'desktopWidgets.enabled': {
+			value: false,
+			type: SettingItemType.Bool,
+			section: 'application',
+			public: true,
+			appTypes: [AppType.Desktop],
+			label: () => _('Share notes with the macOS widgets'),
+			description: () => _('Makes the titles of your recent notes and open to-dos available to the Joplin widgets. Encrypted and locked notes are never included. Requires macOS 14 or later.'),
+			show: () => platform === 'darwin',
+			storage: SettingStorage.File,
+		},
+
 		showMenuBar: {
 			value: true, // Show the menu bar by default
 			type: SettingItemType.Bool,

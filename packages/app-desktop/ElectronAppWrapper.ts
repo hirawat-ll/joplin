@@ -64,6 +64,7 @@ export default class ElectronAppWrapper {
 	private rendererProcessQuitReply_: RendererProcessQuitReply = null;
 
 	private initialCallbackUrl_: string = null;
+	private canReceiveCallbackUrls_ = false;
 	private updaterService_: AutoUpdaterService = null;
 	private customProtocolHandlers_: CustomProtocolHandlers|null = null;
 	private updatePollInterval_: ReturnType<typeof setTimeout>|null = null;
@@ -84,6 +85,12 @@ export default class ElectronAppWrapper {
 		this.profilePath_ = profilePath;
 		this.initialCallbackUrl_ = initialCallbackUrl;
 		this.isEndToEndTesting_ = isEndToEndTesting;
+
+		// When a URL launches the app, macOS emits this event before the app is ready.
+		this.electronApp_.on('open-url', (event: import('electron').Event, url: string) => {
+			event.preventDefault();
+			void this.openCallbackUrl(url);
+		});
 
 		this.profileLocker_ = new FileLocker(`${this.profilePath_}/lock`);
 
@@ -156,8 +163,13 @@ export default class ElectronAppWrapper {
 		return this.env_;
 	}
 
-	public initialCallbackUrl() {
-		return this.initialCallbackUrl_;
+	// Called by the main screen once it is listening for callback URLs. The URL is cleared so that it is
+	// not executed again if the main screen is re-mounted.
+	public takeInitialCallbackUrl() {
+		const url = this.initialCallbackUrl_;
+		this.initialCallbackUrl_ = null;
+		this.canReceiveCallbackUrls_ = true;
+		return url;
 	}
 
 	// Call when the app fails in a significant way.
@@ -955,14 +967,14 @@ export default class ElectronAppWrapper {
 		this.electronApp_.on('activate', () => {
 			this.win_.show();
 		});
-
-		this.electronApp_.on('open-url', (event: import('electron').Event, url: string) => {
-			event.preventDefault();
-			void this.openCallbackUrl(url);
-		});
 	}
 
 	public async openCallbackUrl(url: string) {
+		if (!this.canReceiveCallbackUrls_) {
+			this.initialCallbackUrl_ = url;
+			return;
+		}
+
 		this.win_.webContents.send('asynchronous-message', 'openCallbackUrl', {
 			url: url,
 		});

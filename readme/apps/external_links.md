@@ -15,7 +15,7 @@ To create a link, right click a note, a folder, or a tag in the sidebar and sele
 Two desktop-only commands send a result back to the calling application, using the [x-callback-url](https://x-callback-url.com/) convention:
 
 * `joplin://x-callback-url/getCurrentNote?x-success=<url>&x-error=<url>` returns the currently selected note
-* `joplin://x-callback-url/createNote?title=<title>&body=<body>&x-success=<url>&x-error=<url>` creates a note in the current notebook and returns it
+* `joplin://x-callback-url/createNote?title=<title>&body=<body>&x-success=<url>&x-error=<url>` creates a note in the current notebook and returns it. Add `&is_todo=1` to create a to-do instead
 
 Joplin opens the `x-success` URL with `title` and `url` appended, where `url` links back to the note, or the `x-error` URL with `errorMessage`. Existing parameters are preserved, so the callback URL must be percent-encoded. For example `getCurrentNote` with an `x-success` of `hook://x-callback-url/setCurrentNode` opens:
 
@@ -35,4 +35,4 @@ If your application's callback is rejected, please [open an issue](https://githu
 
 ## Known problems
 
-On macOS if Joplin isn't running it will start but it won't open the note. If Joplin is running but on a different space as the external link, then Joplin will come to the foreground but without displaying the note.
+On macOS if Joplin is running but on a different space as the external link, then Joplin will come to the foreground but without displaying the note.

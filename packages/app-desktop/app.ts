@@ -52,6 +52,7 @@ import syncDebugLog from '@joplin/lib/services/synchronizer/syncDebugLog';
 import { completePendingAuthentication } from '@joplin/lib/services/joplinCloudUtils';
 import eventManager, { EventName } from '@joplin/lib/eventManager';
 import path = require('path');
+import startMacWidgetService from './services/macWidgets/startMacWidgetService';
 import { afterDefaultPluginsLoaded, loadAndRunDefaultPlugins } from '@joplin/lib/services/plugins/defaultPlugins/defaultPluginsUtils';
 import userFetcher, { initializeUserFetcher } from '@joplin/lib/utils/userFetcher';
 import { parseNotesParent } from '@joplin/lib/reducer';
@@ -710,6 +711,8 @@ class Application extends BaseApplication {
 				void ClipperServer.instance().start();
 			}
 		});
+
+		addTask('app/set up macOS widgets', () => startMacWidgetService());
 
 		addTask('app/set up external edit watchers', () => {
 			ExternalEditWatcher.instance().setLogger(reg.logger());
